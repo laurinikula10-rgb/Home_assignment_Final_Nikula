@@ -32,9 +32,13 @@ end
 t = 1:N_sim;
 
 f_plot(t,x,y)
+cA_in_avg = mean(x(1,:) + x(5,:)); 
+cA_in_std = std(x(1,:) + x(5,:)); 
 
-B_average = mean(y(1,:));
-B_std = std(y(1,:));
+TK_in_avg = mean(x(3,:) + x(3,:)); 
+TK_in_std = std(x(6,:) + x(6,:)); 
+cB_avg = mean(y(2,:));
+cB_std = std(y(2,:));
 
 %% Q2
 % Minimization
@@ -110,8 +114,8 @@ u_min = [50; -8500]; u_max = [350; 0];
 V_RHC = 0;
 
 for l = 1:Nc-1
-    x_delta = x_RHC(:,l) - x_ref_val;   % poikkeama referenssistä
-    u_delta = u_RHC(:,l);               % poikkeama ohjauksesta
+    x_delta = x_RHC(:,l) - x_ref_val;   
+    u_delta = u_RHC(:,l);               
     V_RHC = V_RHC + x_delta'*Qf*x_delta + u_delta'*R*u_delta;
 end
 x_delta = x_RHC(:,Nc) - x_ref_val;
